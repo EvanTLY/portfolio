@@ -34,15 +34,15 @@ export default function Projects() {
 function ProjectCard({ project, featured, index }) {
   const [visible, setVisible] = useState(false);
   const [showAllTech, setShowAllTech] = useState(false);
-  
+
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), index * 100);
     return () => clearTimeout(timer);
   }, [index]);
-  
+
   const maxTech = featured ? 8 : 5;
   const showAll = showAllTech || project.techStack.length <= maxTech;
-  
+
   return (
     <article
       className="card"
@@ -96,19 +96,21 @@ function ProjectCard({ project, featured, index }) {
             marginBottom: "var(--space-4)",
           }}
         >
-          {project.techStack.slice(0, showAll ? project.techStack.length : maxTech).map((tech) => (
-            <span
-              key={tech}
-              className="badge"
-              style={{
-                fontSize: "var(--text-xs)",
-                backgroundColor: "rgb(37 99 235 / 0.1)",
-                color: "var(--color-primary)",
-              }}
-            >
-              {tech}
-            </span>
-          ))}
+          {project.techStack
+            .slice(0, showAll ? project.techStack.length : maxTech)
+            .map((tech) => (
+              <span
+                key={tech}
+                className="badge"
+                style={{
+                  fontSize: "var(--text-xs)",
+                  backgroundColor: "rgb(37 99 235 / 0.1)",
+                  color: "var(--color-primary)",
+                }}
+              >
+                {tech}
+              </span>
+            ))}
           {project.techStack.length > maxTech && (
             <span
               className="badge"
@@ -120,7 +122,9 @@ function ProjectCard({ project, featured, index }) {
               }}
               onClick={() => setShowAllTech(!showAllTech)}
             >
-              {showAllTech ? 'Show less' : `+${project.techStack.length - maxTech} more`}
+              {showAllTech
+                ? "Show less"
+                : `+${project.techStack.length - maxTech} more`}
             </span>
           )}
         </div>
