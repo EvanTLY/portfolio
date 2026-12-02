@@ -1,16 +1,55 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive personal portfolio website built with **React** and **Vite**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Responsive single-page layout
+- Sticky navigation with mobile menu
+- Hero, About, Projects, Skills, and Contact sections
+- Project cards with expandable tech stacks
+- Tabbed skills by category
+- Centered footer with quick links and contact
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite 8
+- Plain CSS (design tokens)
+- Inline SVG icons
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Run linter
+npm run lint
+```
+
+## Project Structure
+
+```
+src/
+├── components/   # Header, Hero, About, Projects, Skills, Contact, Footer
+├── data/         # personal.js, projects.js, skills.js
+├── styles/       # main.css (design tokens)
+├── App.jsx
+└── main.jsx
+```
+
+Customize content in `src/data/` (personal info, projects, skills). Place your resume PDF at `public/resume.pdf` for the download buttons.
+
+## Deployment
+
+Build produces a static `dist/` folder. Deploy to Vercel, Netlify, GitHub Pages, or any static host. For GitHub Pages, set the `base` path in `vite.config.js`.
